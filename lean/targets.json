@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-234913-9059-OeisSelfBanningRowsHaveNonemptyPreperiods",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Joshua B. Weinstein conjectures that every row of index greater than two has a nonempty preperiod. For the infinite greedy row defined below, every positive candidate period must have a mismatch when tested from the first term.\n\n$$\n\\forall n\\in\\mathbb{N},\\quad n>2\\ \\Rightarrow\\\n\\bigl(\\forall p\\in\\mathbb{N},\\ p>0\\ \\Rightarrow\\\n  \\exists t\\in\\mathbb{N},\\ a_n(t+p)\\ne a_n(t)\\bigr).\n$$",
+          "title": "Nonempty preperiods for OEIS A398589 rows with index greater than two",
+          "value": "The conjecture would determine which rows are periodic from their first term, given the three purely periodic rows identified in the entry."
+        },
+        "zh": {
+          "statement": "Joshua B. Weinstein 猜想，行号大于二的每一行都有非空前周期。对下文定义的无限贪心行，从首项开始检验任一正整数作为周期，必能找到一对相隔该距离而取值不同的项。\n\n$$\n\\forall n\\in\\mathbb{N},\\quad n>2\\ \\Rightarrow\\\n\\bigl(\\forall p\\in\\mathbb{N},\\ p>0\\ \\Rightarrow\\\n  \\exists t\\in\\mathbb{N},\\ a_n(t+p)\\ne a_n(t)\\bigr).\n$$",
+          "title": "OEIS A398589 中行号大于二的各行都有非空前周期的猜想",
+          "value": "原条目已经指出前三行从首项起即为周期序列。结合这三个例子，本猜想将确定哪些行从首项起即为周期序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua B. Weinstein"
+        ],
+        "locator": "OEIS A398589, first conjecture in the Comments section.",
+        "path": "README.md",
+        "prior_credit": "Joshua B. Weinstein posed this conjecture in his OEIS entry A398589.",
+        "revision": "17c221f961c9052f4c57f9e3923712d9e21c1483",
+        "sha256": "152a8280877899c4aa911732324dc2e717a566cb9643b5333d8d3e3328078bdf"
+      },
+      "state": "preparing",
+      "target_digest": "2c78b566f9dbee3fae7ba076afb6607e08e61e78d8e7a62f8bcc151f786f2fbb"
+    }
+  }
 }
