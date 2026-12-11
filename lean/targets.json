@@ -24,6 +24,30 @@
           "value": "原条目已经指出前三行从首项起即为周期序列。结合这三个例子，本猜想将确定哪些行从首项起即为周期序列。"
         }
       },
+      "review": {
+        "boundary_cases": "The definition initializes time zero at the row index and includes the last banned time in the ban. The conjecture starts with row three. The source identifies rows zero, one and two as purely periodic.",
+        "correspondence": {
+          "conclusion": "For every eligible row and every positive candidate period, there is a natural time at which the term differs from the term one candidate period later. The witness may be the initial time.",
+          "correspondence": "The OEIS row number is the Lean row parameter and OEIS column one is Lean time zero. The fixed eventual-periodicity theorem for the same row gives an eventual periodic tail. Thus excluding every period from time zero requires a positive shortest preperiod.",
+          "definitions": "The row starts at its own index and thereafter selects the least natural label at least that index whose every earlier occurrence lies past the exclusion interval. The Lean history argument uses only strictly earlier times.",
+          "hypotheses": "The claim covers each natural row index strictly greater than two and each positive natural candidate period. The recurrence itself defines a row for every natural index, with no finite cutoff on time or candidate labels.",
+          "reviewer": "site-review-LkzzOuBXc0WtFNu20bEjNgoc2Hbn-1fXXVb83N6r9u0",
+          "scope": "The first conjecture is independently stated in the primary source. The second conjecture on existence of an eventual period is resolved in Blueprint Theorem 1.2. That theorem allows a zero starting time and leaves the first conjecture open.",
+          "source_statement": "The selected proposition is Joshua B. Weinstein's first conjecture in the Comments section of OEIS A398589. It excludes a row of index greater than two whose periodic block starts at the first term."
+        },
+        "dependencies": "The target constructs its row using Mathlib natural numbers, finite sets, least witnesses and strong recursion. The fixed Trureturing result gives the eventual-tail interpretation of the preperiod statement. Its declaration is external to the frozen target.",
+        "domains": "Row indices, labels, times and periods are natural numbers. Row indices are zero based and OEIS columns are one based. Time is zero based, and a candidate period is strictly positive.",
+        "evidence": {
+          "audit_sha256": "50b680bb3fbe7041a28c173d051634df8e3a3e0bb88261ba903f9036b8fe9efd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66c305eb8c2bb7b914912ab6d7524a143a91b3703a9147abbaeaa74533f5dc93"
+        },
+        "nonvacuity": "At any step, take consecutive labels starting at the row index, with one more candidate than there are previous terms. At least one candidate is unused. This gives a legal choice for the minimum. The restriction on row indices admits row three, and period one is an eligible candidate.",
+        "preparer": "site-publication-17c221f961c9052f4c57f9e3923712d9e21c1483",
+        "reviewer": "site-review-LkzzOuBXc0WtFNu20bEjNgoc2Hbn-1fXXVb83N6r9u0",
+        "source_sha256": "152a8280877899c4aa911732324dc2e717a566cb9643b5333d8d3e3328078bdf",
+        "target_digest": "2c78b566f9dbee3fae7ba076afb6607e08e61e78d8e7a62f8bcc151f786f2fbb"
+      },
       "source": {
         "authors": [
           "Joshua B. Weinstein"
@@ -34,7 +58,7 @@
         "revision": "17c221f961c9052f4c57f9e3923712d9e21c1483",
         "sha256": "152a8280877899c4aa911732324dc2e717a566cb9643b5333d8d3e3328078bdf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2c78b566f9dbee3fae7ba076afb6607e08e61e78d8e7a62f8bcc151f786f2fbb"
     }
   }
