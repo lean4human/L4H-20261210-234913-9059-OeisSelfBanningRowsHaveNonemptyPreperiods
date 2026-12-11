@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\in\\mathbb{N}$, let $a_n$ be the infinite greedy row with $a_n(0)=n$.",
+      "id": "initial-value",
+      "lean_fragment": "  let rowStep (k t : ℕ) (rec : (m : ℕ) → m < t → ℕ) : ℕ := by\n    classical\n    exact\n      if ht : t = 0 then k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\in\\mathbb{N}$, let $a_n$ be the infinite greedy row with $a_n(0)=n$. At time $t>0$, choose the least integer $x\\ge n$ that is available. An occurrence at time $s$ forbids that value at the next $x$ positions, so it can be chosen again only at a time $t$ with $s+x<t$.\n\n$$\na_n(t)=\\min\\bigl\\{x\\in\\mathbb{N}\\mid x\\ge n\\ \\land\\\n  \\bigl(\\forall s\\in\\mathbb{N},\\ (s<t\\land a_n(s)=x)\\Rightarrow s+x<t\\bigr)\\bigr\\}.\n$$",
+      "id": "least-legal-value",
+      "lean_fragment": "  let legal (k t x : ℕ) (h : ℕ → ℕ) : Prop :=\n    k ≤ x ∧ ∀ s, s < t → h s = x → s + x < t\n  let rowStep (k t : ℕ) (rec : (m : ℕ) → m < t → ℕ) : ℕ := by\n    classical\n    exact\n      if ht : t = 0 then k\n      else Nat.find (show ∃ x, legal k t x\n        (fun s => if hs : s < t then rec s hs else 0) from by",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At least one of the $t+1$ labels from $n$ to $n+t$ is absent from the $t$ earlier terms and is therefore available.",
+      "id": "availability",
+      "lean_fragment": "          let candidates : Finset ℕ := (Finset.range (t + 1)).image (fun i => k + i)\n          let h : ℕ → ℕ := fun s => if hs : s < t then rec s hs else 0\n          let used : Finset ℕ := (Finset.range t).image h\n          have hc : candidates.card = t + 1 := by\n            dsimp [candidates]\n            rw [Finset.card_image_iff.mpr]\n            · simp\n            · intro i hi j hj hij\n              exact Nat.add_left_cancel hij\n          have hu : used.card ≤ t := Finset.card_image_le.trans (by simp)\n          obtain ⟨x, hx, hxu⟩ := Finset.exists_mem_notMem_of_card_lt_card\n            (by omega : used.card < candidates.card)\n          refine ⟨x, ?_, ?_⟩\n          · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx\n            omega\n          · intro s hs hsx\n            exfalso\n            apply hxu\n            exact Finset.mem_image.mpr ⟨s, Finset.mem_range.mpr hs, hsx⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS column numbered $t+1$ is the term at time $t$. The rule defines the continuation beyond the displayed entries.",
+      "id": "row-indexing-and-continuation",
+      "lean_fragment": "  let row (k t : ℕ) : ℕ :=\n    Nat.strongRec (motive := fun _ => ℕ) (rowStep k) t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Joshua B. Weinstein conjectures that every row of index greater than two has a nonempty preperiod. For the infinite greedy row defined below, every positive candidate period must have a mismatch when tested from the first term.\n\n$$\n\\forall n\\in\\mathbb{N},\\quad n>2\\ \\Rightarrow\\\n\\bigl(\\forall p\\in\\mathbb{N},\\ p>0\\ \\Rightarrow\\\n  \\exists t\\in\\mathbb{N},\\ a_n(t+p)\\ne a_n(t)\\bigr).\n$$",
+      "id": "no-period-from-the-first-term",
+      "lean_fragment": "  ∀ k : ℕ, 2 < k → ∀ p : ℕ, 0 < p → ∃ t : ℕ, row k (t + p) ≠ row k t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-17c221f961c9052f4c57f9e3923712d9e21c1483",
+  "reading": {
+    "en": {
+      "contribution": "The formalization specifies the infinite greedy row and asks whether every positive candidate period has a mismatch in every row of index greater than two.",
+      "credit": "Joshua B. Weinstein proposed the first conjecture in the Comments section of OEIS entry A398589, dated September 8, 2026. Trureturing established the separate conjecture that every row is eventually periodic.",
+      "motivation": "The entry identifies rows zero through two as periodic from their first term. The conjecture asks whether every row of higher index requires a positive number of initial terms before a periodic tail begins.",
+      "statement": "Joshua B. Weinstein conjectures that every row of index greater than two has a nonempty preperiod. For the infinite greedy row defined below, every positive candidate period must have a mismatch when tested from the first term.\n\n$$\n\\forall n\\in\\mathbb{N},\\quad n>2\\ \\Rightarrow\\\n\\bigl(\\forall p\\in\\mathbb{N},\\ p>0\\ \\Rightarrow\\\n  \\exists t\\in\\mathbb{N},\\ a_n(t+p)\\ne a_n(t)\\bigr).\n$$",
+      "title": "Nonempty preperiods for OEIS A398589 rows with index greater than two"
+    },
+    "zh": {
+      "contribution": "形式化给出无限贪心行的定义，并断言每个行号大于二的行对任一正整数周期候选都存在一对相隔该候选距离而取值不同的项。",
+      "credit": "Joshua B. Weinstein 在日期为 2026 年 9 月 8 日的 OEIS A398589 条目评论栏提出第一条猜想。Trureturing 证明了另一条猜想，即每一行最终周期化。",
+      "motivation": "原条目指出，行号为零、一、二的三行从首项起即为周期序列。这条猜想问，行号更大的每一行是否都必须经过至少一项才进入周期尾段。",
+      "statement": "Joshua B. Weinstein 猜想，行号大于二的每一行都有非空前周期。对下文定义的无限贪心行，从首项开始检验任一正整数作为周期，必能找到一对相隔该距离而取值不同的项。\n\n$$\n\\forall n\\in\\mathbb{N},\\quad n>2\\ \\Rightarrow\\\n\\bigl(\\forall p\\in\\mathbb{N},\\ p>0\\ \\Rightarrow\\\n  \\exists t\\in\\mathbb{N},\\ a_n(t+p)\\ne a_n(t)\\bigr).\n$$",
+      "title": "OEIS A398589 中行号大于二的各行都有非空前周期的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-234913-9059-OeisSelfBanningRowsHaveNonemptyPreperiods",
+  "review_scope": {
+    "boundary_cases": "The definition initializes time zero at the row index and includes the last banned time in the ban. The conjecture starts with row three. The source identifies rows zero, one and two as purely periodic.",
+    "correspondence": {
+      "conclusion": "For every eligible row and every positive candidate period, there is a natural time at which the term differs from the term one candidate period later. The witness may be the initial time.",
+      "correspondence": "The OEIS row number is the Lean row parameter and OEIS column one is Lean time zero. The fixed eventual-periodicity theorem for the same row gives an eventual periodic tail. Thus excluding every period from time zero requires a positive shortest preperiod.",
+      "definitions": "The row starts at its own index and thereafter selects the least natural label at least that index whose every earlier occurrence lies past the exclusion interval. The Lean history argument uses only strictly earlier times.",
+      "hypotheses": "The claim covers each natural row index strictly greater than two and each positive natural candidate period. The recurrence itself defines a row for every natural index, with no finite cutoff on time or candidate labels.",
+      "reviewer": "site-review-LkzzOuBXc0WtFNu20bEjNgoc2Hbn-1fXXVb83N6r9u0",
+      "scope": "The first conjecture is independently stated in the primary source. The second conjecture on existence of an eventual period is resolved in Blueprint Theorem 1.2. That theorem allows a zero starting time and leaves the first conjecture open.",
+      "source_statement": "The selected proposition is Joshua B. Weinstein's first conjecture in the Comments section of OEIS A398589. It excludes a row of index greater than two whose periodic block starts at the first term."
+    },
+    "dependencies": "The target constructs its row using Mathlib natural numbers, finite sets, least witnesses and strong recursion. The fixed Trureturing result gives the eventual-tail interpretation of the preperiod statement. Its declaration is external to the frozen target.",
+    "domains": "Row indices, labels, times and periods are natural numbers. Row indices are zero based and OEIS columns are one based. Time is zero based, and a candidate period is strictly positive.",
+    "nonvacuity": "At any step, take consecutive labels starting at the row index, with one more candidate than there are previous terms. At least one candidate is unused. This gives a legal choice for the minimum. The restriction on row indices admits row three, and period one is an eligible candidate.",
+    "preparer": "site-publication-17c221f961c9052f4c57f9e3923712d9e21c1483",
+    "reviewer": "site-review-LkzzOuBXc0WtFNu20bEjNgoc2Hbn-1fXXVb83N6r9u0",
+    "source_sha256": "152a8280877899c4aa911732324dc2e717a566cb9643b5333d8d3e3328078bdf",
+    "target_digest": "2c78b566f9dbee3fae7ba076afb6607e08e61e78d8e7a62f8bcc151f786f2fbb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua B. Weinstein"
+    ],
+    "locator": "OEIS A398589, first conjecture in the Comments section.",
+    "path": "README.md",
+    "prior_credit": "Joshua B. Weinstein posed this conjecture in his OEIS entry A398589.",
+    "revision": "17c221f961c9052f4c57f9e3923712d9e21c1483",
+    "sha256": "152a8280877899c4aa911732324dc2e717a566cb9643b5333d8d3e3328078bdf"
+  },
+  "source_digest": "152a8280877899c4aa911732324dc2e717a566cb9643b5333d8d3e3328078bdf",
+  "sources": {
+    "README.md": {
+      "sha256": "152a8280877899c4aa911732324dc2e717a566cb9643b5333d8d3e3328078bdf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let legal (k t x : ℕ) (h : ℕ → ℕ) : Prop :=\n    k ≤ x ∧ ∀ s, s < t → h s = x → s + x < t\n  let rowStep (k t : ℕ) (rec : (m : ℕ) → m < t → ℕ) : ℕ := by\n    classical\n    exact\n      if ht : t = 0 then k\n      else Nat.find (show ∃ x, legal k t x\n        (fun s => if hs : s < t then rec s hs else 0) from by\n          classical\n          let candidates : Finset ℕ := (Finset.range (t + 1)).image (fun i => k + i)\n          let h : ℕ → ℕ := fun s => if hs : s < t then rec s hs else 0\n          let used : Finset ℕ := (Finset.range t).image h\n          have hc : candidates.card = t + 1 := by\n            dsimp [candidates]\n            rw [Finset.card_image_iff.mpr]\n            · simp\n            · intro i hi j hj hij\n              exact Nat.add_left_cancel hij\n          have hu : used.card ≤ t := Finset.card_image_le.trans (by simp)\n          obtain ⟨x, hx, hxu⟩ := Finset.exists_mem_notMem_of_card_lt_card\n            (by omega : used.card < candidates.card)\n          refine ⟨x, ?_, ?_⟩\n          · obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx\n            omega\n          · intro s hs hsx\n            exfalso\n            apply hxu\n            exact Finset.mem_image.mpr ⟨s, Finset.mem_range.mpr hs, hsx⟩)\n  let row (k t : ℕ) : ℕ :=\n    Nat.strongRec (motive := fun _ => ℕ) (rowStep k) t\n  ∀ k : ℕ, 2 < k → ∀ p : ℕ, 0 < p → ∃ t : ℕ, row k (t + p) ≠ row k t\n",
+    "state": "preparing",
+    "target_digest": "2c78b566f9dbee3fae7ba076afb6607e08e61e78d8e7a62f8bcc151f786f2fbb"
+  },
+  "target_id": "proposition"
+}

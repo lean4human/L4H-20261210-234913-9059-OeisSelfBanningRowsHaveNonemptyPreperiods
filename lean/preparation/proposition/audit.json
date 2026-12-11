@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For row zero the first value is zero. The later choices use the separate positive-time branch, so the first value is fixed even with empty history.",
+      "clause": "initial-value",
+      "conclusion": "Each row starts with precisely its own index as the first value, as required by the source definition.",
+      "definitions": "At time zero the Lean branch evaluates to the row parameter. This is the first OEIS entry, whose column number is one.",
+      "dependencies": "The zero branch returns the given natural directly. The strong recursion supplies this branch without a previous value or any periodicity premise.",
+      "hypotheses": "The initial branch is selected by time zero and requires neither a positive row label nor any earlier values.",
+      "nonvacuity": "Every natural row index supplies a natural initial label which also satisfies the lower bound defining the row.",
+      "quantifiers": "The row definition initializes each natural row index, including zero. The restriction to indices greater than two applies only to the conjectural conclusion.",
+      "scope_and_credit": "The initial value comes from Weinstein's OEIS sequence definition at line 131 of the fixed HTML. It is also the starting value in Blueprint Definition 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A repeated label is still banned at the earlier time plus the label. The following time is the first permitted repeat, subject to the other occurrences.",
+      "clause": "least-legal-value",
+      "conclusion": "Nat.find selects the least legal value. At every positive time this is the next term of the lexicographically earliest sequence prescribed by the entry.",
+      "definitions": "Lean expresses the lower bound as the row index being at most the label. For an earlier occurrence it requires the earlier time plus that label to be strictly below the current time.",
+      "dependencies": "The recursion supplies values at strictly earlier times. The proof of a legal witness permits Nat.find to choose the unrestricted least natural witness.",
+      "hypotheses": "The expiry implication applies only when the history position is strictly earlier and its value matches the candidate. Other positions place no ban on that candidate.",
+      "nonvacuity": "A label absent from all earlier positions satisfies the expiry implication automatically. The finite-set argument supplies such a label at or above the row index.",
+      "quantifiers": "For each positive time, legality checks every earlier natural time at which the proposed label has occurred. The minimum is over all natural labels at least the row index.",
+      "scope_and_credit": "The lower bound, ban duration and greedy choice are from Weinstein's OEIS definition. The fixed Blueprint Definition 1.1 states the same recurrence in zero-based time.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate interval includes both the row index and the sum of the row index and time. Repetitions in the prefix can only reduce the size of the used set.",
+      "clause": "availability",
+      "conclusion": "A candidate outside the used set is at least the row index and has no earlier occurrence. This is a legal witness for the least-value choice.",
+      "definitions": "The candidate set is the image of the range of length one more than the time under addition of the row index. The used set is the image of the earlier times under the history.",
+      "dependencies": "The Lean witness uses natural addition injectivity, finite-set image cardinalities, and existence of an element in the larger set outside the smaller set.",
+      "hypotheses": "There are exactly as many distinct candidates as offsets in the candidate range. The used set contains at most as many distinct labels as there are earlier positions.",
+      "nonvacuity": "The strict cardinality surplus ensures a witness for each finite history. Hence the target tests the genuine greedy row and imposes no hypothesis that a legal choice exists.",
+      "quantifiers": "For every natural row index and every positive time, the branch constructs a legal witness independently of any conjectural row or period hypothesis.",
+      "scope_and_credit": "The counting argument justifies the totality of Weinstein's rule. The candidate interval witnesses existence and the least-value selection ranges over all legal natural labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first display column maps to time zero. The offset and examples include row zero, and the conjectural lower bound starts the test at row three.",
+      "clause": "row-indexing-and-continuation",
+      "conclusion": "The function gives the infinite continuation of each displayed row, allowing the first conjecture to test periods at arbitrarily late times.",
+      "definitions": "OEIS uses the actual row index and columns starting at one. Lean represents column one more than the time by applying the row function at that time.",
+      "dependencies": "Nat.strongRec applies the same step at each natural time using values from earlier times. The source definition explains where the displayed periodic rows are cut.",
+      "hypotheses": "The same initialized greedy rule applies at every time. The definition uses no claim about when a periodic tail begins.",
+      "nonvacuity": "The time-zero branch and the legal-witness argument supply every row value. There is no undefined value after the displayed prefix.",
+      "quantifiers": "Strong recursion defines a value for every natural row index and time, including times beyond the first displayed periodic block.",
+      "scope_and_credit": "Weinstein's entry provides the one-based column convention and the display rule. Blueprint Definition 1.1 uses the infinite row for its theorem as well.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source lists purely periodic rows zero, one and two. Row three is included. A zero period is excluded and time zero is permitted as a mismatch witness.",
+      "clause": "no-period-from-the-first-term",
+      "conclusion": "The term one candidate period after the witness time differs from the term at the witness time. This expresses the conjecture in its positive direction by excluding every period from the first term.",
+      "definitions": "A period from the first term would preserve the row value under its shift at every natural time. A single mismatch excludes that candidate period.",
+      "dependencies": "The known eventual-periodicity theorem establishes that each row has a periodic tail and permits it to start at time zero. The present goal supplies the separate condition excluding that start for rows above two.",
+      "hypotheses": "The strict row-index and period inequalities match the source scope. There is no required lower bound on the witness time beyond being natural.",
+      "nonvacuity": "Row three and candidate period one satisfy the bounds, and every tested time has a row value. The scope is over all eligible rows and periods.",
+      "quantifiers": "For each natural row index greater than two and each positive natural period, Lean requires some natural witness time. The witness may depend on both choices.",
+      "scope_and_credit": "Credit for the first conjecture goes to Weinstein, OEIS A398589 Comments line 202. The distinct second conjecture at line 204 is the subject of the Trureturing theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66c305eb8c2bb7b914912ab6d7524a143a91b3703a9147abbaeaa74533f5dc93",
+  "repository": "lean4human/L4H-20261210-234913-9059-OeisSelfBanningRowsHaveNonemptyPreperiods",
+  "reviewer_operation": "site-review-LkzzOuBXc0WtFNu20bEjNgoc2Hbn-1fXXVb83N6r9u0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS entry defines the rows at line 131, identifies the lower boundary examples at line 200, and states the complete first conjecture at line 202. The five anchored clauses account for initialization, strict legality and greedy minimization, existence of a legal choice, the offset and infinite continuation, and exclusion of every positive period from time zero for row indices above two. The separately stated conjecture at line 204 is proved by Trureturing for the same row definition, so positive least preperiod is equivalent to the mismatch formulation. The frozen proposition expresses that mismatch with the full range of row indices, periods and possible witness times.",
+  "source_digest": "152a8280877899c4aa911732324dc2e717a566cb9643b5333d8d3e3328078bdf",
+  "target_id": "proposition"
+}
